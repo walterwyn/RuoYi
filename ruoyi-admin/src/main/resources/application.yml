@@ -140,14 +140,14 @@ springdoc:
 xss:
   # 过滤开关
   enabled: true
-  # 排除链接（多个用逗号分隔）
-  excludes: /system/notice/*
+  # 排除链接（多个用逗号分隔）。公告内容在服务端消毒后输出，不再排除 XSS 过滤。
+  excludes:
   # 匹配链接
   urlPatterns: /system/*,/monitor/*,/tool/*
 
 # 防止csrf攻击
 csrf:
   # 过滤开关
-  enabled: false
+  enabled: true
   # 白名单（多个用逗号分隔）
   whites: /druid

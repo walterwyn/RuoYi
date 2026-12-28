@@ -5,6 +5,7 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.common.core.text.Convert;
+import com.ruoyi.common.utils.html.EscapeUtil;
 import com.ruoyi.system.domain.SysNotice;
 import com.ruoyi.system.domain.SysNoticeRead;
 import com.ruoyi.system.mapper.SysNoticeReadMapper;
@@ -48,7 +49,22 @@ public class SysNoticeReadServiceImpl implements ISysNoticeReadService
     @Override
     public List<SysNotice> selectNoticeListWithReadStatus(Long userId, int limit)
     {
-        return noticeReadMapper.selectNoticeListWithReadStatus(userId, limit);
+        List<SysNotice> list = noticeReadMapper.selectNoticeListWithReadStatus(userId, limit);
+        if (list != null)
+        {
+            for (SysNotice notice : list)
+            {
+                if (notice.getNoticeTitle() != null)
+                {
+                    notice.setNoticeTitle(EscapeUtil.clean(notice.getNoticeTitle()));
+                }
+                if (notice.getNoticeContent() != null)
+                {
+                    notice.setNoticeContent(EscapeUtil.clean(notice.getNoticeContent()));
+                }
+            }
+        }
+        return list;
     }
 
     /**

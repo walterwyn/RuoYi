@@ -75,7 +75,7 @@
 		            field: 'noticeTitle',
 		            title: '公告标题',
 		            formatter: function (value, row, index) {
-		                return '<a href="javascript:void(0)" onclick="$.operate.view(\'' + row.noticeId + '\')">' + value + '</a>';
+		                return '<a href="javascript:void(0)" onclick="$.operate.view(\'' + row.noticeId + '\')">' + $.common.escapeHtml(value) + '</a>';
 		            }
 		        },
 				{
