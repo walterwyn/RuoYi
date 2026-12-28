@@ -4,6 +4,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.ruoyi.common.core.text.Convert;
+import com.ruoyi.common.utils.html.EscapeUtil;
 import com.ruoyi.system.domain.SysNotice;
 import com.ruoyi.system.mapper.SysNoticeMapper;
 import com.ruoyi.system.service.ISysNoticeService;
@@ -29,7 +30,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService
     @Override
     public SysNotice selectNoticeById(Long noticeId)
     {
-        return noticeMapper.selectNoticeById(noticeId);
+        return sanitizeNotice(noticeMapper.selectNoticeById(noticeId));
     }
 
     /**
@@ -41,7 +42,15 @@ public class SysNoticeServiceImpl implements ISysNoticeService
     @Override
     public List<SysNotice> selectNoticeList(SysNotice notice)
     {
-        return noticeMapper.selectNoticeList(notice);
+        List<SysNotice> list = noticeMapper.selectNoticeList(notice);
+        if (list != null)
+        {
+            for (SysNotice item : list)
+            {
+                sanitizeNotice(item);
+            }
+        }
+        return list;
     }
 
     /**
@@ -53,6 +62,7 @@ public class SysNoticeServiceImpl implements ISysNoticeService
     @Override
     public int insertNotice(SysNotice notice)
     {
+        sanitizeNotice(notice);
         return noticeMapper.insertNotice(notice);
     }
 
@@ -65,7 +75,28 @@ public class SysNoticeServiceImpl implements ISysNoticeService
     @Override
     public int updateNotice(SysNotice notice)
     {
+        sanitizeNotice(notice);
         return noticeMapper.updateNotice(notice);
+    }
+
+    /**
+     * 消毒公告标题和内容，去掉脚本和危险 HTML
+     */
+    private SysNotice sanitizeNotice(SysNotice notice)
+    {
+        if (notice == null)
+        {
+            return null;
+        }
+        if (notice.getNoticeTitle() != null)
+        {
+            notice.setNoticeTitle(EscapeUtil.clean(notice.getNoticeTitle()));
+        }
+        if (notice.getNoticeContent() != null)
+        {
+            notice.setNoticeContent(EscapeUtil.clean(notice.getNoticeContent()));
+        }
+        return notice;
     }
 
     /**

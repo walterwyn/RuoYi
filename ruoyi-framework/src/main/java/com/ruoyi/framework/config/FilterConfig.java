@@ -20,7 +20,7 @@ import com.ruoyi.common.xss.XssFilter;
 @ConditionalOnProperty(value = "xss.enabled", havingValue = "true")
 public class FilterConfig
 {
-    @Value("${xss.excludes}")
+    @Value("${xss.excludes:}")
     private String excludes;
 
     @Value("${xss.urlPatterns}")
